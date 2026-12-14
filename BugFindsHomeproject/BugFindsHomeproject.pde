@@ -1,13 +1,22 @@
-//start with the background
+//initiallize the buggy
+Protagonist buggy;
 
+
+//start with the background
 void setup() {
   size(400,400);
   noStroke();
+  
+  //generate the buggy
+  buggy = new Protagonist();
   
 
 }
 
 void draw(){
+  
+  //call protagonist function
+    buggy.display();
   
 //draw the background and the lane
  background(139,69,19);
@@ -18,16 +27,19 @@ void draw(){
  
      //draw the small fireflies on the road
  for(int firefly = 20; firefly <= 400; firefly = firefly + 20){
+   noStroke();
    fill(random(220,255),255,random(0,20));
    ellipse(165,firefly,random(2,8),5);
  }
  
   for(int firefly = 20; firefly <= 400; firefly = firefly + 20){
+    noStroke();
    fill(random(220,255),255,random(0,20));
    ellipse(215,firefly,random(2,8),5);
  }
  
    //draw the house
+   stroke(0);
    fill(175,35,35);
    rect(140,20,100,40);
    fill(255);
@@ -57,5 +69,19 @@ void draw(){
      ellipse(390,nest-20,15,20);
      ellipse(390,nest+25,30,20);
    }
+//call protagonist function
+    buggy.display();
+    
+}
 
+//function to control the movement of buggy
+void keyPressed() {
+  if(key == 'w' || keyCode == UP) {
+    buggy.position.y = buggy.position.y-buggy.speed;
+  }
+  if(key == 's' || keyCode == DOWN) {
+    buggy.position.y = buggy.position.y+buggy.speed;
+    //make sure buggy will not getting lost to out of screen
+    buggy.position.y = constrain(buggy.position.y, 0,height-35);
+  }
 }
