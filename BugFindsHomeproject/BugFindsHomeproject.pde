@@ -7,19 +7,25 @@ movingbugs[] bugs = new movingbugs[3];
 //initialize potion
 Potion potion;
 
+//initialize button for potion
+boolean potioncollect = false;
+
 //start with the background
 void setup() {
   size(400,400);
   noStroke();
   
+    //generate potion
+  potion = new Potion();
+  
   //generate the buggy
   buggy = new Protagonist();
+  
   
   //use loop to summon movingbugs
   for(int mb = 0; mb < bugs.length; mb = mb+1) {
     bugs[mb] = new movingbugs();
   }
-
 }
 
 void draw(){
@@ -77,19 +83,26 @@ void draw(){
      ellipse(360,nest+20,40,20);
      ellipse(390,nest-20,15,20);
      ellipse(390,nest+25,30,20);
-   }
+     }
+     
+     //do function for button potioncollect
+     if(potioncollect) {
+       buggy.speed = 4.5;
+     }
+   
+       //call function potion
+    potion.display();
+    potion.collect();
 //call protagonist function
     buggy.display();
+    buggy.detectp();
     
-    //call function potion
-    potion.display();
     
     //call functions for moving bugs
     for(int mb = 0; mb < bugs.length; mb = mb+1) {
     bugs[mb].move();
     bugs[mb].display();
-    }
-    
+    }    
 }
 
 //function to control the movement of buggy

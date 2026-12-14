@@ -3,18 +3,20 @@ class Protagonist {
   //create the variables for buggy
   PVector position;
   int size;
-  int speed;
+  float speed;
+  color c;
   
   Protagonist() {
     //give varaibles a value
     position = new PVector(174,360);
     size = 30;
     speed = 3;
+    c = color(255,220,0);
   }
   
   //draw the buggy
   void display() {
-    fill(255,220,0);
+    fill(c);
     rect(position.x,position.y,size,size);
     stroke(0);
     strokeWeight(2);
@@ -24,6 +26,14 @@ class Protagonist {
     line(position.x+5,position.y,position.x,position.y-10);
     line(position.x+25,position.y,position.x+30,position.y-10);
   }
+
+
+void detectp() {
+  if(position.y <= 270) {
+    potioncollect = true;
+    c = c-200;
+  }
+}
 }
 
 
