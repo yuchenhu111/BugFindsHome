@@ -27,13 +27,21 @@ class Protagonist {
     line(position.x+25,position.y,position.x+30,position.y-10);
   }
 
-
+//detection for collecting the potion
 void detectp() {
   if(position.y <= 270) {
     potioncollect = true;
     c = c-200;
   }
 }
+
+//detection for win
+void detectwin() {
+  if(position.y <= 60) {
+    win = true;
+  }
+}
+
 }
 
 

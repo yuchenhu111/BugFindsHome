@@ -10,6 +10,20 @@ Potion potion;
 //initialize button for potion
 boolean potioncollect = false;
 
+//initialize button for win
+boolean win = false;
+
+//initialize button for lose
+boolean lose = false;
+
+//initialize button for restart
+boolean restart = false;
+
+//I let buggy as a ellipse so I can use dist to detect collision
+float centerX;
+float centerY;
+float d;
+
 //start with the background
 void setup() {
   size(400,400);
@@ -29,6 +43,7 @@ void setup() {
 }
 
 void draw(){
+  
   
   //call protagonist function
     buggy.display();
@@ -96,13 +111,78 @@ void draw(){
 //call protagonist function
     buggy.display();
     buggy.detectp();
+    buggy.detectwin();
     
     
     //call functions for moving bugs
     for(int mb = 0; mb < bugs.length; mb = mb+1) {
     bugs[mb].move();
     bugs[mb].display();
+    
+    centerX = buggy.position.x+16;
+    centerY = buggy.position.y+20;
+    d = dist(centerX,centerY,bugs[mb].position.x,bugs[mb].position.y);
+    
+    //detection for lose
+
+  if(d<= 25) {
+    lose = true;
+}
     }    
+    
+                //function for win
+     if(win) {
+       background(50,200,100);
+       fill(0,100,0);
+       textSize(80);
+       text("WIN=)",120,160);
+       
+       //draw restart button
+       fill(255,255,0);
+       rect(140,320,100,50);
+       fill(0);
+       textSize(25);
+       text("Restart", 150,350);
+     }
+    
+     
+          //function for lose
+     if(lose) {
+       background (255,0,0);
+       fill(200,0,0);
+       textSize(80);
+       text("LOSE=(",120,160);
+       
+              //draw restart button
+       fill(255,255,0);
+       rect(140,320,100,50);
+       fill(0);
+       textSize(25);
+       text("Restart", 150,350);
+       
+     }    
+}
+
+//function of the restart button
+void mousePressed() {
+  if((lose || win) && mouseX >140 && mouseX < 240 && mouseY > 320 && mouseY < 370) {
+    lose = false;
+    win = false;
+    
+    //reset player position and color
+    buggy.position.x = 174;
+    buggy.position.y = 360;
+    buggy.c = color(255,220,0);
+    
+    //reset potion
+    potioncollect = false;
+    
+    //reset position and speed for movingbugs
+    for(int mb = 0; mb < bugs.length; mb = mb+1) {
+    bugs[mb].position = new PVector(random(20,300),random(100,300));
+    bugs[mb].velocity = random(2,3);
+    }
+  }
 }
 
 //function to control the movement of buggy
