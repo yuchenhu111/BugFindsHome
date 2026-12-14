@@ -4,6 +4,9 @@ Protagonist buggy;
 //initialize the arraylists for moving bugs
 movingbugs[] bugs = new movingbugs[3];
 
+//initialize potion
+Potion potion;
+
 //start with the background
 void setup() {
   size(400,400);
@@ -77,6 +80,9 @@ void draw(){
    }
 //call protagonist function
     buggy.display();
+    
+    //call function potion
+    potion.display();
     
     //call functions for moving bugs
     for(int mb = 0; mb < bugs.length; mb = mb+1) {
