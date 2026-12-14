@@ -1,6 +1,8 @@
 //initiallize the buggy
 Protagonist buggy;
 
+//initialize the arraylists for moving bugs
+movingbugs[] bugs = new movingbugs[3];
 
 //start with the background
 void setup() {
@@ -10,6 +12,10 @@ void setup() {
   //generate the buggy
   buggy = new Protagonist();
   
+  //use loop to summon movingbugs
+  for(int mb = 0; mb < bugs.length; mb = mb+1) {
+    bugs[mb] = new movingbugs();
+  }
 
 }
 
@@ -71,6 +77,12 @@ void draw(){
    }
 //call protagonist function
     buggy.display();
+    
+    //call functions for moving bugs
+    for(int mb = 0; mb < bugs.length; mb = mb+1) {
+    bugs[mb].move();
+    bugs[mb].display();
+    }
     
 }
 

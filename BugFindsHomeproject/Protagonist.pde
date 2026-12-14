@@ -9,7 +9,7 @@ class Protagonist {
     //give varaibles a value
     position = new PVector(174,360);
     size = 30;
-    speed = 2;
+    speed = 3;
   }
   
   //draw the buggy
